@@ -1,0 +1,83 @@
+IA64Emu - THIRD-PARTY NOTICES AND TRADEMARKS     document revision 1
+============================================            14-NOV-2026
+
+The binary yaia64emu of IA64Emu X.01-00 for Linux x86-64 is built with
+GCC 12.2.0 on Debian GNU/Linux 12 (bookworm).
+
+Besides the code of IA64Emu the binary contains the components 1 and 2
+below; it uses item 3, the C library of Your system, which does not come
+with the kit; the kit's samples are item 4. Each is under its own licence.
+Nothing in the IA64Emu End User License Agreement (EULA.txt) limits the
+rights these licences give You.
+
+The binary contains no code licensed under the GNU General Public License
+or the GNU Lesser General Public License, except the GCC runtime support
+of item 2 and the glibc start-up objects of item 3, whose licence
+exceptions allow them in a program under any licence.
+
+1. StarLet utility routines (libstarlet), version 1.7.3
+
+   Linked statically.
+   Copyright (C) Ruslan R. Laishev (StarLet Squad).
+   Licensed under the Apache License, Version 2.0 - see
+   LICENSE-Apache-2.0.txt. Distributed on an "AS IS" BASIS, WITHOUT
+   WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+
+2. GCC runtime support (libatomic and libgcc), as linked by the compiler
+
+   Linked statically.
+   Copyright (C) Free Software Foundation, Inc.
+   Licensed under the GNU General Public License, version 3, with the
+   GCC Runtime Library Exception, version 3.1, which puts no obligation
+   on a program compiled with GCC. Source code: https://gcc.gnu.org/
+
+3. The GNU C Library (glibc), the system's own
+
+   Linked dynamically: yaia64emu needs libc.so.6 of glibc 2.34 or
+   later, which Your Linux system provides. glibc is not part of the kit
+   and is licensed to You by its authors under the GNU Lesser General
+   Public License, version 2.1 or later. As in every program built for
+   glibc, its small start-up objects (crt1.o, crti.o, crtn.o and
+   libc_nonshared.a) are linked into the binary statically; their
+   licence gives unlimited permission to link them into any program.
+   Source code: https://www.gnu.org/software/libc/
+
+4. The samples of the kit (samples/)
+
+   Copyright (C) 2026 Ruslan R. Laishev (StarLet Squad).
+   The sample configuration file ia64emu.cfg and the helper script
+   nvimport.py are licensed under the Apache License, Version 2.0 - see
+   LICENSE-Apache-2.0.txt (EULA.txt, section 3.2).
+
+5. Identification strings
+
+   For interoperability only, IA64Emu presents to the guest some
+   identification data that OpenVMS I64 and its drivers look for: the
+   CPUID values and PAL answers of the Itanium 2 9000 and 9100 series
+   processors (Montecito, Montvale); the ACPI OEM ID "HP", the OEM table
+   IDs and the device IDs HWP0001, HWP0002, HWP0004 and HWP0005 of the
+   HP zx2 and sx2000 chipsets; the PCI vendor and device numbers of the
+   HP console UART (103C:1048), the LSI SAS1068 (1000:0054, subsystem
+   103C:1312), the LSI 53C1030 (1000:0030), the Intel 82540EM
+   (8086:100E) and the USB controllers; the SMBIOS product names of the
+   HP Integrity rx2660 and rx8640; and the default SCSI INQUIRY strings
+   "QEMU" / "QEMU HARDDISK" of the emulated disk (what the disk showed on
+   the QEMU system IA64Emu was measured against; disk.0.vendor and
+   disk.0.product change them). No firmware or other code of those owners
+   is contained in or run by IA64Emu.
+
+6. Trademarks
+
+   Intel, Itanium, Itanium 2 and Hyper-Threading are trademarks of Intel
+   Corporation or its subsidiaries. HP, Integrity, OpenVMS and
+   VMScluster are trademarks of Hewlett Packard Enterprise Development
+   LP or of VMS Software, Inc.; rx2660, rx8640, zx2 and sx2000 are names
+   of products of Hewlett Packard Enterprise. LSI and Fusion-MPT are
+   trademarks of Broadcom Inc. QEMU is a trademark of Fabrice Bellard.
+   Linux is the registered trademark of Linus Torvalds in the U.S. and
+   other countries. Debian is a trademark of Software in the Public
+   Interest, Inc. x86-64 is used in its generic sense. All other names
+   of products and companies are trademarks of their respective owners.
+   IA64Emu is not affiliated with, endorsed or supported by any of them;
+   their names are used only to say what IA64Emu models and what runs on
+   it.
