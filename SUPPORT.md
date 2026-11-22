@@ -12,16 +12,18 @@ IA64Emu (программа `yaia64emu`) — эмулятор, бесплатн�
 
 OpenVMS I64 V8.4 на нём уже загружается без изменений: модели rx2660 и
 rx8640, до 32 CPU, сеть, VMScluster вместе с AlphaEmu, контрольные точки,
-JIT. Первый выпуск, X.01-00, уже доступен; ваша помощь ускорит следующие.
+JIT. Второй выпуск, X.01-05 (для x86-64 и AArch64), уже доступен; ваша
+помощь ускорит следующие.
 
 ### На что пойдут деньги
 
 Планы, без сроков и обещаний:
 
-- **Следующие выпуски.** Установка с CD/DVD, второй диск, перезагрузка
-  без перезапуска эмулятора.
+- **Хосты AArch64.** Проверить на ARM сеть, VMScluster и установку с ISO;
+  другие процессоры ARM. (Установка с CD/DVD, несколько дисков и перезагрузка
+  без перезапуска эмулятора вошли во второй выпуск.)
 - **Скорость.** Более быстрый генератор JIT: цель - гость не медленнее
-  OpenVMS Alpha на AlphaEmu (сейчас около 100 с против 97 с на тесте DCL).
+  OpenVMS Alpha на AlphaEmu (на x86-64 сейчас около 100 с против 97 с на тесте DCL).
 - **Больше машин.** Старшие модели Integrity, новые модели Itanium.
 - **Проверки.** Длительные (soak) тесты, разные версии OpenVMS I64.
 - **Железо для стенда.** Машины и диски для тестов.
@@ -61,8 +63,8 @@ zator@yandex.ru. Обсудим условия.
 ### Важно
 
 OpenVMS, её носители и лицензии (PAK) к эмулятору не прилагаются. Их
-нужно получить у владельца прав. Прошивка HP эмулятору не нужна: EFI, SAL
-и PAL в нём свои.
+нужно получить у владельца прав. Прошивка HP эмулятору не нужна: EFI, SAL,
+PAL и FPSWA в нём свои.
 
 ---
 
@@ -74,17 +76,18 @@ emulator in the open, and real machines are getting old and break down.
 
 OpenVMS I64 V8.4 already boots on it with no changes: the rx2660 and rx8640
 models, up to 32 CPUs, network, VMScluster together with AlphaEmu,
-checkpoints, JIT. The first release, X.01-00, is out; your help makes the
-next ones come sooner.
+checkpoints, JIT. The second release, X.01-05 (for x86-64 and AArch64), is
+out; your help makes the next ones come sooner.
 
 ### What the money is for
 
 Plans, no dates or promises:
 
-- **The next releases.** Install from a CD or DVD, a second disk, a reboot
-  without a restart of the emulator.
+- **AArch64 hosts.** Test the network, a VMScluster and the ISO install on
+  ARM; other ARM processors. (Install from a CD or DVD, several disks and a
+  reboot without a restart of the emulator came in the second release.)
 - **Speed.** A faster JIT code generator. Aim: the guest at least as fast as
-  OpenVMS Alpha on AlphaEmu (now about 100 s against 97 s on a DCL benchmark).
+  OpenVMS Alpha on AlphaEmu (on x86-64 now about 100 s against 97 s on a DCL benchmark).
 - **More machines.** Larger Integrity models, newer Itanium models.
 - **Testing.** Long soak tests, different OpenVMS I64 versions.
 - **Test hardware.** Machines and disks for the test bench.
@@ -125,4 +128,4 @@ commercial use needs a commercial licence. Sources are not distributed.
 
 OpenVMS, its media and its licenses (PAKs) do not come with the emulator.
 You must get them from the rights holder. The emulator does not need the HP
-firmware: it has its own EFI, SAL and PAL.
+firmware: it has its own EFI, SAL, PAL and FPSWA.

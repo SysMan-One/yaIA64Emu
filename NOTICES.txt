@@ -1,8 +1,10 @@
-IA64Emu - THIRD-PARTY NOTICES AND TRADEMARKS     document revision 1
-============================================            14-NOV-2026
+IA64Emu - THIRD-PARTY NOTICES AND TRADEMARKS     document revision 2
+============================================            22-NOV-2026
 
-The binary yaia64emu of IA64Emu X.01-00 for Linux x86-64 is built with
-GCC 12.2.0 on Debian GNU/Linux 12 (bookworm).
+The binary yaia64emu of IA64Emu X.01-05 for Linux x86-64 is built with
+GCC 12.2.0 on Debian GNU/Linux 12 (bookworm); the one for Linux AArch64
+with GCC 15.2.1 on Oracle Linux Server 9.8. Each kit carries its own
+NOTICES.txt, which names only its own build.
 
 Besides the code of IA64Emu the binary contains the components 1 and 2
 below; it uses item 3, the C library of Your system, which does not come
@@ -15,7 +17,8 @@ or the GNU Lesser General Public License, except the GCC runtime support
 of item 2 and the glibc start-up objects of item 3, whose licence
 exceptions allow them in a program under any licence.
 
-1. StarLet utility routines (libstarlet), version 1.7.3
+1. StarLet utility routines (libstarlet), version 1.7.3 (the x86-64
+   kit) and 1.7.1 (the AArch64 kit)
 
    Linked statically.
    Copyright (C) Ruslan R. Laishev (StarLet Squad).
@@ -62,8 +65,8 @@ exceptions allow them in a program under any licence.
    (8086:100E) and the USB controllers; the SMBIOS product names of the
    HP Integrity rx2660 and rx8640; and the default SCSI INQUIRY strings
    "QEMU" / "QEMU HARDDISK" of the emulated disk (what the disk showed on
-   the QEMU system IA64Emu was measured against; disk.0.vendor and
-   disk.0.product change them). No firmware or other code of those owners
+   the QEMU system IA64Emu was measured against; disk.#.vendor and
+   disk.#.product change them). No firmware or other code of those owners
    is contained in or run by IA64Emu.
 
 6. Trademarks
@@ -76,8 +79,10 @@ exceptions allow them in a program under any licence.
    trademarks of Broadcom Inc. QEMU is a trademark of Fabrice Bellard.
    Linux is the registered trademark of Linus Torvalds in the U.S. and
    other countries. Debian is a trademark of Software in the Public
-   Interest, Inc. x86-64 is used in its generic sense. All other names
-   of products and companies are trademarks of their respective owners.
+   Interest, Inc. Arm and Neoverse are trademarks of Arm Limited (or its
+   subsidiaries). Oracle is a registered trademark of Oracle and/or its
+   affiliates. x86-64 and AArch64 are used in their generic sense. All
+   other names of products and companies are trademarks of their respective owners.
    IA64Emu is not affiliated with, endorsed or supported by any of them;
    their names are used only to say what IA64Emu models and what runs on
    it.

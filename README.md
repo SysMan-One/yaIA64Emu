@@ -7,7 +7,8 @@
 ### Что это
 
 IA64Emu - системный эмулятор сервера HP Integrity с процессорами Intel
-Itanium 2 для Linux x86-64. На нём без изменений загружается и работает
+Itanium 2 для Linux x86-64 и Linux AArch64 (64-битный ARM), с транслятором
+(JIT) на обоих. На нём без изменений загружается и работает
 OpenVMS I64 V8.4. Прошивка (EFI, SAL, PAL, FPSWA) - собственная, написана
 на C; прошивка HP или Intel не нужна и не поставляется. Программа
 называется `yaia64emu`. Автор: Ruslan R. Laishev (StarLet Squad).
@@ -24,7 +25,8 @@ zator@yandex.ru).
 * от 1 до 32 процессоров Itanium 2: 9040 (Montecito), 9140M/N и 9150M/N
   (Montvale), с потоками (`machine.threads=on`);
 * системный диск на LSI SAS1068 (rx2660) или LSI 53C1030 SCSI (rx8640),
-  образ - файл хоста;
+  образ - файл хоста; до 8 дисков (`disk.0`-`disk.7`; rx8640: 7);
+* привод CD/DVD, читающий ISO-файлы (`disk.#.cdrom`);
 * до четырёх сетевых адаптеров Intel 82540EM (`EIA0:`-`EID0:`) на
   TAP-устройствах хоста, jumbo-кадры;
 * последовательная консоль (`OPA0:`) на TCP или UNIX-сокете;
@@ -37,7 +39,8 @@ zator@yandex.ru).
 
 | Версия | Дата | Архив |
 |---|---|---|
-| X.01-00 (1.0.0) | 14-NOV-2026 | `IA64Emu-X.01-00.tar.gz` - первый выпуск |
+| X.01-05 (1.5.0) | 23-NOV-2026 | `IA64Emu-X.01-05-x86_64.tar.gz`, `IA64Emu-X.01-05-aarch64.tar.gz` - второй выпуск: хосты AArch64, установка с DVD, до 8 дисков, перезагрузка без выхода |
+| X.01-00 (1.0.0) | 14-NOV-2026 | `IA64Emu-X.01-00.tar.gz` - первый выпуск (только x86-64) |
 
 Архивы, их контрольные суммы `.sha256` и подписи `.minisig` - на странице Releases
 (GitHub) и в Packages (GitLab).
@@ -53,8 +56,11 @@ RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
 
 ```
-minisign -Vm IA64Emu-X.01-00.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
+minisign -Vm IA64Emu-X.01-05-x86_64.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
+
+Пример для хоста x86-64. Возьмите комплект для вашего хоста: `uname -m`
+печатает `x86_64` или `aarch64` - это имя и подставьте.
 
 Должно быть `Signature and comment signature verified`. Если нет - не
 запускайте архив и напишите нам.
@@ -69,19 +75,27 @@ EULA 3.2, NOTICES.txt), `SHA256SUMS`.
 
 * Linux x86-64, ядро 4.14 или новее, glibc 2.34 или новее (Debian 12,
   Debian 13, Ubuntu 22.04 и новее);
-* память: память гостя, плюс память транслятора (руководство, 4.3.3),
-  плюс около 200 МБ; по ядру хоста на каждый процессор гостя;
+* или Linux AArch64 (ARMv8, 64 бита), ядро 4.14 или новее, glibc 2.34 или
+  новее; проверено на одном сервере ARM Neoverse-N1 с Oracle Linux 9
+  (glibc 2.34, 2 ядра), страницы 4 КиБ; другие процессоры ARM и страницы
+  16 и 64 КиБ не проверялись; на AArch64 не проверялись сеть (TAP),
+  VMScluster, установка с ISO-образа, rx8640 и больше 4 процессоров гостя
+  (руководство, 1.6);
+* память: память гостя, плюс память транслятора (руководство, 4.3.3 и 1.6:
+  на AArch64 меньше), плюс около 200 МБ; по ядру хоста на каждый процессор
+  гостя;
 * для сети - TAP-устройство.
 
 ### Быстрый старт (от root)
 
 ```
-sha256sum -c IA64Emu-X.01-00.tar.gz.sha256
-tar xzf IA64Emu-X.01-00.tar.gz
-cd IA64Emu-X.01-00
+uname -m                              # x86_64 или aarch64: имя комплекта ниже
+sha256sum -c IA64Emu-X.01-05-x86_64.tar.gz.sha256
+tar xzf IA64Emu-X.01-05-x86_64.tar.gz
+cd IA64Emu-X.01-05-x86_64
 sha256sum -c SHA256SUMS
 ./install.sh                          # в /opt/ia64emu
-/opt/ia64emu/bin/yaia64emu /VERSION
+/opt/ia64emu/bin/yaia64emu /VERSION   # X.01-05
 mkdir -p /srv/i64
 cp /opt/ia64emu/samples/ia64emu.cfg /srv/i64/i64.cfg
 vi /srv/i64/i64.cfg                   # disk.0 = ваш образ диска OpenVMS I64 V8.4
@@ -89,6 +103,9 @@ vi /srv/i64/i64.cfg                   # disk.0 = ваш образ диска Op
 echo $! > /srv/i64/i64.pid
 telnet 127.0.0.1 4031                 # консоль OPA0
 ```
+
+Пример для хоста x86-64; на AArch64 пишите `aarch64` вместо `x86_64`
+(каталог после распаковки - `IA64Emu-X.01-05-<arch>`).
 
 Остановка: сначала остановите OpenVMS (`@SYS$SYSTEM:SHUTDOWN`), дождитесь
 `SYSTEM SHUTDOWN COMPLETE` на консоли, потом (руководство, 3.6)
@@ -100,14 +117,22 @@ telnet 127.0.0.1 4031                 # консоль OPA0
 ### Чего в комплекте нет
 
 OpenVMS, её носители и лицензии (PAK), прошивка HP и Intel. Нужен ваш
-собственный образ системного диска с уже установленной OpenVMS I64 V8.4:
-установки с CD/DVD в эмуляторе нет.
+собственный образ системного диска с уже установленной OpenVMS I64 V8.4
+либо ваш образ DVD (ISO) OpenVMS I64 V8.4: установка с него на пустой диск
+работает (руководство, 5.1.2).
 
 ### Ограничения
 
-* один диск (`disk.0`), нет CD, ленты и второго диска;
+* до 8 дисков (`disk.0`-`disk.7`; на rx8640 - 7); привод CD/DVD только
+  читает ISO-файлы (записи CD нет), ленты нет;
 * нет EFI shell и меню загрузки: прошивка сразу загружает диск;
-* перезагрузка OpenVMS завершает эмулятор - запустите его снова;
+* перезагрузка OpenVMS не завершает эмулятор (`machine.reset`; с
+  `machine.reset = exit` он завершается);
+* только хосты x86-64 и AArch64; на AArch64 не проверялись сеть (TAP),
+  VMScluster, установка с ISO-образа, rx8640 и больше 4 процессоров гостя;
+* на rx2660 установленная OpenVMS может не увидеть привод CD/DVD (нет
+  `DKAn00`); тогда подключите ISO-образ как диск только для чтения
+  (`disk.#.readonly = 1`; руководство, приложение A.1);
 * при нескольких процессорах оставьте `usb.present = 0` (так в образце cfg;
   по умолчанию 1): в драйвере USB самой OpenVMS (SYS$USBDRIVER) есть гонка
   (руководство, глава 7).
@@ -131,7 +156,8 @@ Issues на GitHub или письмо на zator@yandex.ru: версия (`yaia
 ### What it is
 
 IA64Emu is a full-system emulator of an HP Integrity server with Intel
-Itanium 2 processors, for Linux x86-64. OpenVMS I64 V8.4 boots and runs on
+Itanium 2 processors, for Linux x86-64 and Linux AArch64 (64-bit ARM), with
+the translator (JIT) on both. OpenVMS I64 V8.4 boots and runs on
 it unchanged. The firmware (EFI, SAL, PAL, FPSWA) is its own, written in C;
 no HP or Intel firmware is needed or shipped. The program is called
 `yaia64emu`. Author: Ruslan R. Laishev (StarLet Squad).
@@ -147,7 +173,8 @@ What it emulates:
 * 1 to 32 Itanium 2 processors: 9040 (Montecito), 9140M/N and 9150M/N
   (Montvale), with threads (`machine.threads=on`);
 * a system disk on an LSI SAS1068 (rx2660) or LSI 53C1030 SCSI (rx8640),
-  the image is a host file;
+  the image is a host file; up to 8 disks (`disk.0`-`disk.7`; rx8640: 7);
+* a CD/DVD drive that reads ISO files (`disk.#.cdrom`);
 * up to four Intel 82540EM network adapters (`EIA0:`-`EID0:`) on host TAP
   devices, jumbo frames;
 * a serial console (`OPA0:`) on a TCP or UNIX socket;
@@ -160,7 +187,8 @@ What it emulates:
 
 | Version | Date | Archive |
 |---|---|---|
-| X.01-00 (1.0.0) | 14-NOV-2026 | `IA64Emu-X.01-00.tar.gz` - the first release |
+| X.01-05 (1.5.0) | 23-NOV-2026 | `IA64Emu-X.01-05-x86_64.tar.gz`, `IA64Emu-X.01-05-aarch64.tar.gz` - the second release: AArch64 hosts, install from a DVD, up to 8 disks, a reboot without leaving the emulator |
+| X.01-00 (1.0.0) | 14-NOV-2026 | `IA64Emu-X.01-00.tar.gz` - the first release (x86-64 only) |
 
 The archives, their `.sha256` checksums and `.minisig` signatures are on the
 Releases page (GitHub) and in Packages (GitLab).
@@ -176,8 +204,11 @@ RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
 
 ```
-minisign -Vm IA64Emu-X.01-00.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
+minisign -Vm IA64Emu-X.01-05-x86_64.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
+
+The example is for an x86-64 host. Take the kit for your host: `uname -m`
+prints `x86_64` or `aarch64` - use that name.
 
 It must say `Signature and comment signature verified`. If it does not, do
 not run the archive and write to us.
@@ -192,19 +223,27 @@ libstarlet only - EULA 3.2, NOTICES.txt), `SHA256SUMS`.
 
 * Linux x86-64, kernel 4.14 or later, glibc 2.34 or later (Debian 12,
   Debian 13, Ubuntu 22.04 and later);
-* memory: the guest memory, plus the translator's memory (Guide, 4.3.3),
-  plus about 200 MB; one host core for each guest processor;
+* or Linux AArch64 (ARMv8, 64-bit), kernel 4.14 or later, glibc 2.34 or
+  later; tested on one ARM Neoverse-N1 server with Oracle Linux 9 (glibc
+  2.34, 2 cores), 4 KiB pages; other ARM processors and 16 KiB or 64 KiB
+  pages were not tested; on AArch64 the network (TAP), a VMScluster, the
+  install from an ISO image, the rx8640 and more than 4 guest processors
+  were not tested (Guide, 1.6);
+* memory: the guest memory, plus the translator's memory (Guide, 4.3.3 and
+  1.6: less on AArch64), plus about 200 MB; one host core for each guest
+  processor;
 * a TAP device for the network.
 
 ### Quick start (as root)
 
 ```
-sha256sum -c IA64Emu-X.01-00.tar.gz.sha256
-tar xzf IA64Emu-X.01-00.tar.gz
-cd IA64Emu-X.01-00
+uname -m                              # x86_64 or aarch64: the kit name below
+sha256sum -c IA64Emu-X.01-05-x86_64.tar.gz.sha256
+tar xzf IA64Emu-X.01-05-x86_64.tar.gz
+cd IA64Emu-X.01-05-x86_64
 sha256sum -c SHA256SUMS
 ./install.sh                          # into /opt/ia64emu
-/opt/ia64emu/bin/yaia64emu /VERSION
+/opt/ia64emu/bin/yaia64emu /VERSION   # X.01-05
 mkdir -p /srv/i64
 cp /opt/ia64emu/samples/ia64emu.cfg /srv/i64/i64.cfg
 vi /srv/i64/i64.cfg                   # disk.0 = your OpenVMS I64 V8.4 disk image
@@ -212,6 +251,9 @@ vi /srv/i64/i64.cfg                   # disk.0 = your OpenVMS I64 V8.4 disk imag
 echo $! > /srv/i64/i64.pid
 telnet 127.0.0.1 4031                 # the console, OPA0
 ```
+
+The example is for an x86-64 host; on AArch64 write `aarch64` in place of
+`x86_64` (the unpacked directory is `IA64Emu-X.01-05-<arch>`).
 
 To stop: shut OpenVMS down first (`@SYS$SYSTEM:SHUTDOWN`), wait for
 `SYSTEM SHUTDOWN COMPLETE` on the console, then (Guide, 3.6)
@@ -223,14 +265,23 @@ to do for each message code - chapters 6 and 7.
 ### What the kit does not contain
 
 OpenVMS, its media and licences (PAKs), HP or Intel firmware. You need your
-own system disk image with OpenVMS I64 V8.4 already installed: the emulator
-cannot install from a CD or DVD.
+own system disk image with OpenVMS I64 V8.4 already installed, or your own
+OpenVMS I64 V8.4 DVD ISO image: installing from it onto an empty disk works
+(Guide, 5.1.2).
 
 ### Limits
 
-* one disk (`disk.0`); no CD, tape or second disk;
+* up to 8 disks (`disk.0`-`disk.7`; on the rx8640, 7); the CD/DVD drive only
+  reads ISO files (no CD writing), no tape;
 * no EFI shell and no boot menu: the firmware boots the disk at once;
-* a reboot of OpenVMS ends the emulator - start it again;
+* a reboot of OpenVMS does not end the emulator (`machine.reset`; with
+  `machine.reset = exit` it ends);
+* x86-64 and AArch64 hosts only; on AArch64 the network (TAP), a VMScluster,
+  the install from an ISO image, the rx8640 and more than 4 guest processors
+  were not tested;
+* on the rx2660 an installed OpenVMS may not see the CD/DVD drive (no
+  `DKAn00`); then attach the ISO image as a read-only disk
+  (`disk.#.readonly = 1`; Guide, Appendix A.1);
 * with more than one CPU keep `usb.present = 0` (the sample cfg sets it; the
   built-in default is 1): OpenVMS's own USB driver (SYS$USBDRIVER) has a race
   (Guide, chapter 7).
