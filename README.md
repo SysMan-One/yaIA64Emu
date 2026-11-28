@@ -39,6 +39,7 @@ zator@yandex.ru).
 
 | Версия | Дата | Архив |
 |---|---|---|
+| X.01-06 (1.6.0) | 28-NOV-2026 | `IA64Emu-X.01-06-x86_64.tar.gz`, `IA64Emu-X.01-06-aarch64.tar.gz` - третий выпуск: загрузка по сети, сателлит OpenVMS (с другого эмулятора или с MSCP-Hub), две rx8640 на одном системном диске, часы USB по ходу гостя (`usb.pace`) |
 | X.01-05 (1.5.0) | 23-NOV-2026 | `IA64Emu-X.01-05-x86_64.tar.gz`, `IA64Emu-X.01-05-aarch64.tar.gz` - второй выпуск: хосты AArch64, установка с DVD, до 8 дисков, перезагрузка без выхода |
 | X.01-00 (1.0.0) | 14-NOV-2026 | `IA64Emu-X.01-00.tar.gz` - первый выпуск (только x86-64) |
 
@@ -56,7 +57,7 @@ RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
 
 ```
-minisign -Vm IA64Emu-X.01-05-x86_64.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
+minisign -Vm IA64Emu-X.01-06-x86_64.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
 
 Пример для хоста x86-64. Возьмите комплект для вашего хоста: `uname -m`
@@ -79,8 +80,8 @@ EULA 3.2, NOTICES.txt), `SHA256SUMS`.
   новее; проверено на одном сервере ARM Neoverse-N1 с Oracle Linux 9
   (glibc 2.34, 2 ядра), страницы 4 КиБ; другие процессоры ARM и страницы
   16 и 64 КиБ не проверялись; на AArch64 не проверялись сеть (TAP),
-  VMScluster, установка с ISO-образа, rx8640 и больше 4 процессоров гостя
-  (руководство, 1.6);
+  VMScluster, установка с ISO-образа, загрузка по сети, сателлит, общий
+  диск, rx8640 и больше 4 процессоров гостя (руководство, 1.6);
 * память: память гостя, плюс память транслятора (руководство, 4.3.3 и 1.6:
   на AArch64 меньше), плюс около 200 МБ; по ядру хоста на каждый процессор
   гостя;
@@ -90,12 +91,12 @@ EULA 3.2, NOTICES.txt), `SHA256SUMS`.
 
 ```
 uname -m                              # x86_64 или aarch64: имя комплекта ниже
-sha256sum -c IA64Emu-X.01-05-x86_64.tar.gz.sha256
-tar xzf IA64Emu-X.01-05-x86_64.tar.gz
-cd IA64Emu-X.01-05-x86_64
+sha256sum -c IA64Emu-X.01-06-x86_64.tar.gz.sha256
+tar xzf IA64Emu-X.01-06-x86_64.tar.gz
+cd IA64Emu-X.01-06-x86_64
 sha256sum -c SHA256SUMS
 ./install.sh                          # в /opt/ia64emu
-/opt/ia64emu/bin/yaia64emu /VERSION   # X.01-05
+/opt/ia64emu/bin/yaia64emu /VERSION   # X.01-06
 mkdir -p /srv/i64
 cp /opt/ia64emu/samples/ia64emu.cfg /srv/i64/i64.cfg
 vi /srv/i64/i64.cfg                   # disk.0 = ваш образ диска OpenVMS I64 V8.4
@@ -105,7 +106,7 @@ telnet 127.0.0.1 4031                 # консоль OPA0
 ```
 
 Пример для хоста x86-64; на AArch64 пишите `aarch64` вместо `x86_64`
-(каталог после распаковки - `IA64Emu-X.01-05-<arch>`).
+(каталог после распаковки - `IA64Emu-X.01-06-<arch>`).
 
 Остановка: сначала остановите OpenVMS (`@SYS$SYSTEM:SHUTDOWN`), дождитесь
 `SYSTEM SHUTDOWN COMPLETE` на консоли, потом (руководство, 3.6)
@@ -125,11 +126,13 @@ OpenVMS, её носители и лицензии (PAK), прошивка HP и
 
 * до 8 дисков (`disk.0`-`disk.7`; на rx8640 - 7); привод CD/DVD только
   читает ISO-файлы (записи CD нет), ленты нет;
-* нет EFI shell и меню загрузки: прошивка сразу загружает диск;
+* нет EFI shell и меню загрузки: прошивка сразу загружает диск (или
+  грузится по сети, `boot.net`);
 * перезагрузка OpenVMS не завершает эмулятор (`machine.reset`; с
   `machine.reset = exit` он завершается);
 * только хосты x86-64 и AArch64; на AArch64 не проверялись сеть (TAP),
-  VMScluster, установка с ISO-образа, rx8640 и больше 4 процессоров гостя;
+  VMScluster, установка с ISO-образа, загрузка по сети, сателлит, общий
+  диск, rx8640 и больше 4 процессоров гостя;
 * на rx2660 установленная OpenVMS может не увидеть привод CD/DVD (нет
   `DKAn00`); тогда подключите ISO-образ как диск только для чтения
   (`disk.#.readonly = 1`; руководство, приложение A.1);
@@ -187,6 +190,7 @@ What it emulates:
 
 | Version | Date | Archive |
 |---|---|---|
+| X.01-06 (1.6.0) | 28-NOV-2026 | `IA64Emu-X.01-06-x86_64.tar.gz`, `IA64Emu-X.01-06-aarch64.tar.gz` - the third release: network boot, an OpenVMS satellite (from another emulator or from MSCP-Hub), two rx8640 on one system disk, the USB clock following the guest (`usb.pace`) |
 | X.01-05 (1.5.0) | 23-NOV-2026 | `IA64Emu-X.01-05-x86_64.tar.gz`, `IA64Emu-X.01-05-aarch64.tar.gz` - the second release: AArch64 hosts, install from a DVD, up to 8 disks, a reboot without leaving the emulator |
 | X.01-00 (1.0.0) | 14-NOV-2026 | `IA64Emu-X.01-00.tar.gz` - the first release (x86-64 only) |
 
@@ -204,7 +208,7 @@ RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
 
 ```
-minisign -Vm IA64Emu-X.01-05-x86_64.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
+minisign -Vm IA64Emu-X.01-06-x86_64.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
 
 The example is for an x86-64 host. Take the kit for your host: `uname -m`
@@ -227,8 +231,8 @@ libstarlet only - EULA 3.2, NOTICES.txt), `SHA256SUMS`.
   later; tested on one ARM Neoverse-N1 server with Oracle Linux 9 (glibc
   2.34, 2 cores), 4 KiB pages; other ARM processors and 16 KiB or 64 KiB
   pages were not tested; on AArch64 the network (TAP), a VMScluster, the
-  install from an ISO image, the rx8640 and more than 4 guest processors
-  were not tested (Guide, 1.6);
+  install from an ISO image, the network boot, a satellite, a shared disk,
+  the rx8640 and more than 4 guest processors were not tested (Guide, 1.6);
 * memory: the guest memory, plus the translator's memory (Guide, 4.3.3 and
   1.6: less on AArch64), plus about 200 MB; one host core for each guest
   processor;
@@ -238,12 +242,12 @@ libstarlet only - EULA 3.2, NOTICES.txt), `SHA256SUMS`.
 
 ```
 uname -m                              # x86_64 or aarch64: the kit name below
-sha256sum -c IA64Emu-X.01-05-x86_64.tar.gz.sha256
-tar xzf IA64Emu-X.01-05-x86_64.tar.gz
-cd IA64Emu-X.01-05-x86_64
+sha256sum -c IA64Emu-X.01-06-x86_64.tar.gz.sha256
+tar xzf IA64Emu-X.01-06-x86_64.tar.gz
+cd IA64Emu-X.01-06-x86_64
 sha256sum -c SHA256SUMS
 ./install.sh                          # into /opt/ia64emu
-/opt/ia64emu/bin/yaia64emu /VERSION   # X.01-05
+/opt/ia64emu/bin/yaia64emu /VERSION   # X.01-06
 mkdir -p /srv/i64
 cp /opt/ia64emu/samples/ia64emu.cfg /srv/i64/i64.cfg
 vi /srv/i64/i64.cfg                   # disk.0 = your OpenVMS I64 V8.4 disk image
@@ -253,7 +257,7 @@ telnet 127.0.0.1 4031                 # the console, OPA0
 ```
 
 The example is for an x86-64 host; on AArch64 write `aarch64` in place of
-`x86_64` (the unpacked directory is `IA64Emu-X.01-05-<arch>`).
+`x86_64` (the unpacked directory is `IA64Emu-X.01-06-<arch>`).
 
 To stop: shut OpenVMS down first (`@SYS$SYSTEM:SHUTDOWN`), wait for
 `SYSTEM SHUTDOWN COMPLETE` on the console, then (Guide, 3.6)
@@ -273,12 +277,13 @@ OpenVMS I64 V8.4 DVD ISO image: installing from it onto an empty disk works
 
 * up to 8 disks (`disk.0`-`disk.7`; on the rx8640, 7); the CD/DVD drive only
   reads ISO files (no CD writing), no tape;
-* no EFI shell and no boot menu: the firmware boots the disk at once;
+* no EFI shell and no boot menu: the firmware boots the disk (or the network,
+  `boot.net`) at once;
 * a reboot of OpenVMS does not end the emulator (`machine.reset`; with
   `machine.reset = exit` it ends);
 * x86-64 and AArch64 hosts only; on AArch64 the network (TAP), a VMScluster,
-  the install from an ISO image, the rx8640 and more than 4 guest processors
-  were not tested;
+  the install from an ISO image, the network boot, a satellite, a shared
+  disk, the rx8640 and more than 4 guest processors were not tested;
 * on the rx2660 an installed OpenVMS may not see the CD/DVD drive (no
   `DKAn00`); then attach the ISO image as a read-only disk
   (`disk.#.readonly = 1`; Guide, Appendix A.1);

@@ -1,7 +1,7 @@
-IA64Emu - THIRD-PARTY NOTICES AND TRADEMARKS     document revision 2
-============================================            22-NOV-2026
+IA64Emu - THIRD-PARTY NOTICES AND TRADEMARKS     document revision 3
+============================================            28-NOV-2026
 
-The binary yaia64emu of IA64Emu X.01-05 for Linux x86-64 is built with
+The binary yaia64emu of IA64Emu X.01-06 for Linux x86-64 is built with
 GCC 12.2.0 on Debian GNU/Linux 12 (bookworm); the one for Linux AArch64
 with GCC 15.2.1 on Oracle Linux Server 9.8. Each kit carries its own
 NOTICES.txt, which names only its own build.
@@ -17,8 +17,7 @@ or the GNU Lesser General Public License, except the GCC runtime support
 of item 2 and the glibc start-up objects of item 3, whose licence
 exceptions allow them in a program under any licence.
 
-1. StarLet utility routines (libstarlet), version 1.7.3 (the x86-64
-   kit) and 1.7.1 (the AArch64 kit)
+1. StarLet utility routines (libstarlet), version 1.8.1 (both kits)
 
    Linked statically.
    Copyright (C) Ruslan R. Laishev (StarLet Squad).
