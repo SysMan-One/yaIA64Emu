@@ -12,16 +12,17 @@ IA64Emu (программа `yaia64emu`) — эмулятор, бесплатн�
 
 OpenVMS I64 V8.4 на нём уже загружается без изменений: модели rx2660 и
 rx8640, до 32 CPU, сеть, VMScluster вместе с AlphaEmu, контрольные точки,
-JIT. Второй выпуск, X.01-05 (для x86-64 и AArch64), уже доступен; ваша
-помощь ускорит следующие.
+JIT, загрузка по сети и сателлиты OpenVMS. Третий выпуск, X.01-06 (для x86-64
+и AArch64), уже доступен; ваша помощь ускорит следующие.
 
 ### На что пойдут деньги
 
 Планы, без сроков и обещаний:
 
-- **Хосты AArch64.** Проверить на ARM сеть, VMScluster и установку с ISO;
-  другие процессоры ARM. (Установка с CD/DVD, несколько дисков и перезагрузка
-  без перезапуска эмулятора вошли во второй выпуск.)
+- **Хосты AArch64.** Проверить на ARM сеть, VMScluster, установку с ISO,
+  загрузку по сети, сателлит, общий диск, rx8640 и больше 4 процессоров гостя;
+  другие процессоры ARM. (Загрузка по сети, сателлит OpenVMS и две rx8640
+  на одном системном диске вошли в третий выпуск.)
 - **Скорость.** Более быстрый генератор JIT: цель - гость не медленнее
   OpenVMS Alpha на AlphaEmu (на x86-64 сейчас около 100 с против 97 с на тесте DCL).
 - **Больше машин.** Старшие модели Integrity, новые модели Itanium.
@@ -76,16 +77,19 @@ emulator in the open, and real machines are getting old and break down.
 
 OpenVMS I64 V8.4 already boots on it with no changes: the rx2660 and rx8640
 models, up to 32 CPUs, network, VMScluster together with AlphaEmu,
-checkpoints, JIT. The second release, X.01-05 (for x86-64 and AArch64), is
-out; your help makes the next ones come sooner.
+checkpoints, JIT, network boot and OpenVMS satellites. The third release,
+X.01-06 (for x86-64 and AArch64), is out; your help makes the next ones come
+sooner.
 
 ### What the money is for
 
 Plans, no dates or promises:
 
-- **AArch64 hosts.** Test the network, a VMScluster and the ISO install on
-  ARM; other ARM processors. (Install from a CD or DVD, several disks and a
-  reboot without a restart of the emulator came in the second release.)
+- **AArch64 hosts.** Test the network, a VMScluster, the ISO install, the
+  network boot, a satellite, a shared disk, the rx8640 and more than 4 guest
+  processors on ARM; other ARM processors. (The network boot, an OpenVMS
+  satellite and two rx8640 machines on one system disk came in the third
+  release.)
 - **Speed.** A faster JIT code generator. Aim: the guest at least as fast as
   OpenVMS Alpha on AlphaEmu (on x86-64 now about 100 s against 97 s on a DCL benchmark).
 - **More machines.** Larger Integrity models, newer Itanium models.
