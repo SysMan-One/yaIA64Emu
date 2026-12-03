@@ -148,6 +148,13 @@ OpenVMS, её носители и лицензии (PAK), прошивка HP и
   по умолчанию 1): в драйвере USB самой OpenVMS (SYS$USBDRIVER) есть гонка
   (руководство, глава 7).
 
+### Сопутствующие проекты
+
+| Проект | Что это | URL |
+|---|---|---|
+| AlphaEmu | эмулятор AlphaServer ES40 и GS80 для OpenVMS Alpha V8.3; узлы IA64Emu и AlphaEmu работают в одном VMScluster | https://github.com/SysMan-One/yaAlphaEmu |
+| MSCP-Hub | MSCP-сервер дисков на Linux для узлов OpenVMS: диски кластера и загрузка сателлитов IA64Emu (BOOTP и TFTP) | https://github.com/SysMan-One/MSCP-Hub |
+
 ### Лицензия и товарные знаки
 
 Лицензионное соглашение - [EULA.txt](EULA.txt) (оно же в архиве), компоненты
@@ -306,6 +313,13 @@ OpenVMS I64 V8.4 DVD ISO image: installing from it onto an empty disk works
 * with more than one CPU keep `usb.present = 0` (the sample cfg sets it; the
   built-in default is 1): OpenVMS's own USB driver (SYS$USBDRIVER) has a race
   (Guide, chapter 7).
+
+### Related projects
+
+| Project | What it is | URL |
+|---|---|---|
+| AlphaEmu | an AlphaServer ES40 and GS80 emulator for OpenVMS Alpha V8.3; IA64Emu and AlphaEmu nodes work in one VMScluster | https://github.com/SysMan-One/yaAlphaEmu |
+| MSCP-Hub | an MSCP disk server on Linux for OpenVMS nodes: the cluster's disks and the boot of IA64Emu satellites (BOOTP and TFTP) | https://github.com/SysMan-One/MSCP-Hub |
 
 ### Licence and trademarks
 
