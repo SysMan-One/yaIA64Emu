@@ -27,7 +27,8 @@ zator@yandex.ru).
 * системный диск на LSI SAS1068 (rx2660) или LSI 53C1030 SCSI (rx8640),
   образ - файл хоста; до 8 дисков (`disk.0`-`disk.7`; rx8640: 7);
 * привод CD/DVD, читающий ISO-файлы (`disk.#.cdrom`);
-* до четырёх сетевых адаптеров Intel 82540EM (`EIA0:`-`EID0:`) на
+* сетевой адаптер Broadcom BCM5704 с двумя портами (`EWA0:`, `EWB0:`,
+  по умолчанию) или до четырёх Intel 82540EM (`EIA0:`-`EID0:`) на
   TAP-устройствах хоста, jumbo-кадры;
 * последовательная консоль (`OPA0:`) на TCP или UNIX-сокете;
 * USB (OHCI, EHCI, клавиатура, планшет);
@@ -39,6 +40,7 @@ zator@yandex.ru).
 
 | Версия | Дата | Архив |
 |---|---|---|
+| X.01-07 (1.7.0) | 03-DEC-2026 | `IA64Emu-X.01-07-x86_64.tar.gz`, `IA64Emu-X.01-07-aarch64.tar.gz` - четвёртый выпуск: сетевой адаптер Broadcom BCM5704 настоящей rx2660 (по умолчанию), на хостах AArch64 (сборка из исходников) проверены сеть, VMScluster, установка с DVD, сателлит (загрузка по сети), общий диск, rx8640 и до 32 процессоров |
 | X.01-06 (1.6.0) | 28-NOV-2026 | `IA64Emu-X.01-06-x86_64.tar.gz`, `IA64Emu-X.01-06-aarch64.tar.gz` - третий выпуск: загрузка по сети, сателлит OpenVMS (с другого эмулятора или с MSCP-Hub), две rx8640 на одном системном диске, часы USB по ходу гостя (`usb.pace`) |
 | X.01-05 (1.5.0) | 23-NOV-2026 | `IA64Emu-X.01-05-x86_64.tar.gz`, `IA64Emu-X.01-05-aarch64.tar.gz` - второй выпуск: хосты AArch64, установка с DVD, до 8 дисков, перезагрузка без выхода |
 | X.01-00 (1.0.0) | 14-NOV-2026 | `IA64Emu-X.01-00.tar.gz` - первый выпуск (только x86-64) |
@@ -57,7 +59,7 @@ RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
 
 ```
-minisign -Vm IA64Emu-X.01-06-x86_64.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
+minisign -Vm IA64Emu-X.01-07-x86_64.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
 
 Пример для хоста x86-64. Возьмите комплект для вашего хоста: `uname -m`
@@ -77,11 +79,13 @@ EULA 3.2, NOTICES.txt), `SHA256SUMS`.
 * Linux x86-64, ядро 4.14 или новее, glibc 2.34 или новее (Debian 12,
   Debian 13, Ubuntu 22.04 и новее);
 * или Linux AArch64 (ARMv8, 64 бита), ядро 4.14 или новее, glibc 2.34 или
-  новее; проверено на одном сервере ARM Neoverse-N1 с Oracle Linux 9
-  (glibc 2.34, 2 ядра), страницы 4 КиБ; другие процессоры ARM и страницы
-  16 и 64 КиБ не проверялись; на AArch64 не проверялись сеть (TAP),
-  VMScluster, установка с ISO-образа, загрузка по сети, сателлит, общий
-  диск, rx8640 и больше 4 процессоров гостя (руководство, 1.6);
+  новее; проверено на сервере ARM Neoverse-N1 с Oracle Linux 9 (glibc 2.34,
+  2 ядра) и на хостах ARM Cortex-A72 (8 и 16 ядер, Ubuntu 20.04, сборка из
+  исходников: самому комплекту нужна glibc 2.34), страницы 4 КиБ; другие
+  процессоры ARM и страницы 16 и 64 КиБ не проверялись; на AArch64 проверено
+  меньше, чем на x86-64: не проверялись 2-4 адаптера, сателлит на 82540EM и
+  с MSCP-Hub, контрольная точка на 8 CPU, перезагрузка на 16 CPU, долгий
+  нагрузочный тест (руководство, 1.6);
 * память: память гостя, плюс память транслятора (руководство, 4.3.3 и 1.6:
   на AArch64 меньше), плюс около 200 МБ; по ядру хоста на каждый процессор
   гостя;
@@ -91,12 +95,12 @@ EULA 3.2, NOTICES.txt), `SHA256SUMS`.
 
 ```
 uname -m                              # x86_64 или aarch64: имя комплекта ниже
-sha256sum -c IA64Emu-X.01-06-x86_64.tar.gz.sha256
-tar xzf IA64Emu-X.01-06-x86_64.tar.gz
-cd IA64Emu-X.01-06-x86_64
+sha256sum -c IA64Emu-X.01-07-x86_64.tar.gz.sha256
+tar xzf IA64Emu-X.01-07-x86_64.tar.gz
+cd IA64Emu-X.01-07-x86_64
 sha256sum -c SHA256SUMS
 ./install.sh                          # в /opt/ia64emu
-/opt/ia64emu/bin/yaia64emu /VERSION   # X.01-06
+/opt/ia64emu/bin/yaia64emu /VERSION   # X.01-07
 mkdir -p /srv/i64
 cp /opt/ia64emu/samples/ia64emu.cfg /srv/i64/i64.cfg
 vi /srv/i64/i64.cfg                   # disk.0 = ваш образ диска OpenVMS I64 V8.4
@@ -106,7 +110,7 @@ telnet 127.0.0.1 4031                 # консоль OPA0
 ```
 
 Пример для хоста x86-64; на AArch64 пишите `aarch64` вместо `x86_64`
-(каталог после распаковки - `IA64Emu-X.01-06-<arch>`).
+(каталог после распаковки - `IA64Emu-X.01-07-<arch>`).
 
 Остановка: сначала остановите OpenVMS (`@SYS$SYSTEM:SHUTDOWN`), дождитесь
 `SYSTEM SHUTDOWN COMPLETE` на консоли, потом (руководство, 3.6)
@@ -130,9 +134,13 @@ OpenVMS, её носители и лицензии (PAK), прошивка HP и
   грузится по сети, `boot.net`);
 * перезагрузка OpenVMS не завершает эмулятор (`machine.reset`; с
   `machine.reset = exit` он завершается);
-* только хосты x86-64 и AArch64; на AArch64 не проверялись сеть (TAP),
-  VMScluster, установка с ISO-образа, загрузка по сети, сателлит, общий
-  диск, rx8640 и больше 4 процессоров гостя;
+* только хосты x86-64 и AArch64; на AArch64 проверено меньше, чем на
+  x86-64 (руководство, 1.6);
+* адаптер по умолчанию - Broadcom BCM5704 (`EWA0:`, `EWB0:`); система,
+  настроенная на 82540EM (`EIA0:`), с ним сети не найдёт: допишите
+  `nic.model = e1000` или настройте сеть на `EWA0:`; 2-4 адаптера - только
+  с `nic.model = e1000`; контрольная точка прежних выпусков загружается
+  только с `nic.model = e1000` (руководство, «что нового»);
 * на rx2660 установленная OpenVMS может не увидеть привод CD/DVD (нет
   `DKAn00`); тогда подключите ISO-образ как диск только для чтения
   (`disk.#.readonly = 1`; руководство, приложение A.1);
@@ -178,7 +186,8 @@ What it emulates:
 * a system disk on an LSI SAS1068 (rx2660) or LSI 53C1030 SCSI (rx8640),
   the image is a host file; up to 8 disks (`disk.0`-`disk.7`; rx8640: 7);
 * a CD/DVD drive that reads ISO files (`disk.#.cdrom`);
-* up to four Intel 82540EM network adapters (`EIA0:`-`EID0:`) on host TAP
+* the dual-port Broadcom BCM5704 network adapter (`EWA0:`, `EWB0:`, the
+  default) or up to four Intel 82540EM (`EIA0:`-`EID0:`) on host TAP
   devices, jumbo frames;
 * a serial console (`OPA0:`) on a TCP or UNIX socket;
 * USB (OHCI, EHCI, keyboard, tablet);
@@ -190,6 +199,7 @@ What it emulates:
 
 | Version | Date | Archive |
 |---|---|---|
+| X.01-07 (1.7.0) | 03-DEC-2026 | `IA64Emu-X.01-07-x86_64.tar.gz`, `IA64Emu-X.01-07-aarch64.tar.gz` - the fourth release: the Broadcom BCM5704 network adapter of a real rx2660 (the default); on AArch64 hosts (a build from the sources) the network, a VMScluster, the DVD install, a satellite (network boot), a shared disk, the rx8640 and up to 32 processors tested |
 | X.01-06 (1.6.0) | 28-NOV-2026 | `IA64Emu-X.01-06-x86_64.tar.gz`, `IA64Emu-X.01-06-aarch64.tar.gz` - the third release: network boot, an OpenVMS satellite (from another emulator or from MSCP-Hub), two rx8640 on one system disk, the USB clock following the guest (`usb.pace`) |
 | X.01-05 (1.5.0) | 23-NOV-2026 | `IA64Emu-X.01-05-x86_64.tar.gz`, `IA64Emu-X.01-05-aarch64.tar.gz` - the second release: AArch64 hosts, install from a DVD, up to 8 disks, a reboot without leaving the emulator |
 | X.01-00 (1.0.0) | 14-NOV-2026 | `IA64Emu-X.01-00.tar.gz` - the first release (x86-64 only) |
@@ -208,7 +218,7 @@ RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
 
 ```
-minisign -Vm IA64Emu-X.01-06-x86_64.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
+minisign -Vm IA64Emu-X.01-07-x86_64.tar.gz -P RWQl4NAqFsHKkNoHkS52WSZSk+2kb+e58DWYpoi/jVFa6TqOTAm3Ph14
 ```
 
 The example is for an x86-64 host. Take the kit for your host: `uname -m`
@@ -228,11 +238,13 @@ libstarlet only - EULA 3.2, NOTICES.txt), `SHA256SUMS`.
 * Linux x86-64, kernel 4.14 or later, glibc 2.34 or later (Debian 12,
   Debian 13, Ubuntu 22.04 and later);
 * or Linux AArch64 (ARMv8, 64-bit), kernel 4.14 or later, glibc 2.34 or
-  later; tested on one ARM Neoverse-N1 server with Oracle Linux 9 (glibc
-  2.34, 2 cores), 4 KiB pages; other ARM processors and 16 KiB or 64 KiB
-  pages were not tested; on AArch64 the network (TAP), a VMScluster, the
-  install from an ISO image, the network boot, a satellite, a shared disk,
-  the rx8640 and more than 4 guest processors were not tested (Guide, 1.6);
+  later; tested on an ARM Neoverse-N1 server with Oracle Linux 9 (glibc
+  2.34, 2 cores) and on ARM Cortex-A72 hosts (8 and 16 cores, Ubuntu 20.04,
+  a build from the sources: the kit itself needs glibc 2.34), 4 KiB pages;
+  other ARM processors and 16 KiB or 64 KiB pages were not tested; on
+  AArch64 fewer tests were run than on x86-64: 2 to 4 adapters, a satellite
+  on the 82540EM or of MSCP-Hub, a checkpoint on 8 CPUs, a reboot on 16 CPUs
+  and the long load test were not run (Guide, 1.6);
 * memory: the guest memory, plus the translator's memory (Guide, 4.3.3 and
   1.6: less on AArch64), plus about 200 MB; one host core for each guest
   processor;
@@ -242,12 +254,12 @@ libstarlet only - EULA 3.2, NOTICES.txt), `SHA256SUMS`.
 
 ```
 uname -m                              # x86_64 or aarch64: the kit name below
-sha256sum -c IA64Emu-X.01-06-x86_64.tar.gz.sha256
-tar xzf IA64Emu-X.01-06-x86_64.tar.gz
-cd IA64Emu-X.01-06-x86_64
+sha256sum -c IA64Emu-X.01-07-x86_64.tar.gz.sha256
+tar xzf IA64Emu-X.01-07-x86_64.tar.gz
+cd IA64Emu-X.01-07-x86_64
 sha256sum -c SHA256SUMS
 ./install.sh                          # into /opt/ia64emu
-/opt/ia64emu/bin/yaia64emu /VERSION   # X.01-06
+/opt/ia64emu/bin/yaia64emu /VERSION   # X.01-07
 mkdir -p /srv/i64
 cp /opt/ia64emu/samples/ia64emu.cfg /srv/i64/i64.cfg
 vi /srv/i64/i64.cfg                   # disk.0 = your OpenVMS I64 V8.4 disk image
@@ -257,7 +269,7 @@ telnet 127.0.0.1 4031                 # the console, OPA0
 ```
 
 The example is for an x86-64 host; on AArch64 write `aarch64` in place of
-`x86_64` (the unpacked directory is `IA64Emu-X.01-06-<arch>`).
+`x86_64` (the unpacked directory is `IA64Emu-X.01-07-<arch>`).
 
 To stop: shut OpenVMS down first (`@SYS$SYSTEM:SHUTDOWN`), wait for
 `SYSTEM SHUTDOWN COMPLETE` on the console, then (Guide, 3.6)
@@ -281,9 +293,13 @@ OpenVMS I64 V8.4 DVD ISO image: installing from it onto an empty disk works
   `boot.net`) at once;
 * a reboot of OpenVMS does not end the emulator (`machine.reset`; with
   `machine.reset = exit` it ends);
-* x86-64 and AArch64 hosts only; on AArch64 the network (TAP), a VMScluster,
-  the install from an ISO image, the network boot, a satellite, a shared
-  disk, the rx8640 and more than 4 guest processors were not tested;
+* x86-64 and AArch64 hosts only; on AArch64 fewer tests were run than on
+  x86-64 (Guide, 1.6);
+* the default adapter is the Broadcom BCM5704 (`EWA0:`, `EWB0:`); a system
+  set up for the 82540EM (`EIA0:`) finds no network with it: add
+  `nic.model = e1000` or set the network up on `EWA0:`; 2 to 4 adapters only
+  with `nic.model = e1000`; a checkpoint of an older release loads only with
+  `nic.model = e1000` (Guide, What Is New);
 * on the rx2660 an installed OpenVMS may not see the CD/DVD drive (no
   `DKAn00`); then attach the ISO image as a read-only disk
   (`disk.#.readonly = 1`; Guide, Appendix A.1);

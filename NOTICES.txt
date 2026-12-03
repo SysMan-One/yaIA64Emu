@@ -1,7 +1,7 @@
-IA64Emu - THIRD-PARTY NOTICES AND TRADEMARKS     document revision 3
-============================================            28-NOV-2026
+IA64Emu - THIRD-PARTY NOTICES AND TRADEMARKS     document revision 4
+============================================            03-DEC-2026
 
-The binary yaia64emu of IA64Emu X.01-06 for Linux x86-64 is built with
+The binary yaia64emu of IA64Emu X.01-07 for Linux x86-64 is built with
 GCC 12.2.0 on Debian GNU/Linux 12 (bookworm); the one for Linux AArch64
 with GCC 15.2.1 on Oracle Linux Server 9.8. Each kit carries its own
 NOTICES.txt, which names only its own build.
@@ -17,7 +17,7 @@ or the GNU Lesser General Public License, except the GCC runtime support
 of item 2 and the glibc start-up objects of item 3, whose licence
 exceptions allow them in a program under any licence.
 
-1. StarLet utility routines (libstarlet), version 1.8.1 (both kits)
+1. StarLet utility routines (libstarlet), version 1.9.4 (both kits)
 
    Linked statically.
    Copyright (C) Ruslan R. Laishev (StarLet Squad).
@@ -57,31 +57,33 @@ exceptions allow them in a program under any licence.
    identification data that OpenVMS I64 and its drivers look for: the
    CPUID values and PAL answers of the Itanium 2 9000 and 9100 series
    processors (Montecito, Montvale); the ACPI OEM ID "HP", the OEM table
-   IDs and the device IDs HWP0001, HWP0002, HWP0004 and HWP0005 of the
-   HP zx2 and sx2000 chipsets; the PCI vendor and device numbers of the
-   HP console UART (103C:1048), the LSI SAS1068 (1000:0054, subsystem
-   103C:1312), the LSI 53C1030 (1000:0030), the Intel 82540EM
-   (8086:100E) and the USB controllers; the SMBIOS product names of the
-   HP Integrity rx2660 and rx8640; and the default SCSI INQUIRY strings
-   "QEMU" / "QEMU HARDDISK" of the emulated disk (what the disk showed on
-   the QEMU system IA64Emu was measured against; disk.#.vendor and
-   disk.#.product change them). No firmware or other code of those owners
-   is contained in or run by IA64Emu.
+   IDs and the device IDs HWP0001, HWP0002, HWP0004 and HWP0005 of the HP
+   zx2 and sx2000 chipsets; the PCI vendor and device numbers of the HP
+   console UART (103C:1048), the LSI SAS1068 (1000:0054, subsystem
+   103C:1312), the LSI 53C1030 (1000:0030), the Broadcom BCM5704C
+   (14E4:1648, subsystem 103C:1311), the Intel 82540EM (8086:100E) and
+   the USB controllers; the SMBIOS product names of the HP Integrity
+   rx2660 and rx8640; and the default SCSI INQUIRY strings "QEMU" / "QEMU
+   HARDDISK" of the emulated disk (what the disk showed on the QEMU
+   system IA64Emu was measured against; disk.#.vendor and disk.#.product
+   change them). No firmware or other code of those owners is contained
+   in or run by IA64Emu.
 
 6. Trademarks
 
    Intel, Itanium, Itanium 2 and Hyper-Threading are trademarks of Intel
-   Corporation or its subsidiaries. HP, Integrity, OpenVMS and
-   VMScluster are trademarks of Hewlett Packard Enterprise Development
-   LP or of VMS Software, Inc.; rx2660, rx8640, zx2 and sx2000 are names
-   of products of Hewlett Packard Enterprise. LSI and Fusion-MPT are
-   trademarks of Broadcom Inc. QEMU is a trademark of Fabrice Bellard.
-   Linux is the registered trademark of Linus Torvalds in the U.S. and
-   other countries. Debian is a trademark of Software in the Public
-   Interest, Inc. Arm and Neoverse are trademarks of Arm Limited (or its
-   subsidiaries). Oracle is a registered trademark of Oracle and/or its
-   affiliates. x86-64 and AArch64 are used in their generic sense. All
-   other names of products and companies are trademarks of their respective owners.
+   Corporation or its subsidiaries. HP, Integrity, OpenVMS and VMScluster
+   are trademarks of Hewlett Packard Enterprise Development LP or of VMS
+   Software, Inc.; rx2660, rx8640, zx2 and sx2000 are names of products
+   of Hewlett Packard Enterprise. Broadcom, BCM5704, LSI and Fusion-MPT
+   are trademarks of Broadcom Inc. QEMU is a trademark of Fabrice
+   Bellard. Linux is the registered trademark of Linus Torvalds in the
+   U.S. and other countries. Debian is a trademark of Software in the
+   Public Interest, Inc. Arm, Neoverse and Cortex are trademarks of Arm
+   Limited (or its subsidiaries). Oracle is a registered trademark of
+   Oracle and/or its affiliates. x86-64 and AArch64 are used in their
+   generic sense. All other names of products and companies are
+   trademarks of their respective owners.
    IA64Emu is not affiliated with, endorsed or supported by any of them;
    their names are used only to say what IA64Emu models and what runs on
    it.
